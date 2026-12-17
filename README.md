@@ -14,14 +14,14 @@ a deterministic paper-trading bot for the `pumpfun-replay/v2` harness
 Most pump.fun coins bleed to zero, and ordinary momentum entries mostly pay
 the ~1.25%-per-side curve fees. Studying the dev window's forward returns,
 the one pattern with a positive short-horizon drift was a coin that had
-already gone near-vertical: up roughly +65% or more inside ~100 slots on
+already gone near-vertical: up roughly +90% or more inside ~100 slots on
 real buy flow. Those tend to keep travelling briefly before collapsing.
 
 - **Main sleeve** — buys only that vertical-ignition setup (price change,
   buy volume and buy share over a 100-slot lookback; minimum real reserve,
-  trade count and distinct buyers; young coins only), sized up to 0.35 SOL
-  subject to the per-order reserve cap. Exits are quick: -30% hard stop,
-  +70% take-profit, a 22% trailing stop once up 45%+, and a 220-slot time
+  trade count and distinct buyers; coins created within ~2000 slots only), sized up to 0.3 SOL
+  subject to the per-order reserve cap. Exits are quick: -22% hard stop,
+  +55% take-profit, an 18% trailing stop once up 35%+, and a 180-slot time
   stop. One entry per coin, ever.
 - **Filler sleeve** — the guardrail needs round trips of at least 0.01 SOL
   on at least 20 distinct coins, and ignitions alone may not reach 20 in

@@ -2,12 +2,13 @@
 //
 // Idea, from studying the dev window's forward returns: ordinary momentum on
 // pump.fun is a fee donation (most coins bleed to zero), but a coin that has
-// already gone near-vertical over a very short window (roughly +65% or more
+// already gone near-vertical over a very short window (roughly +90% or more
 // inside ~100 slots, on real buy flow) tends to keep travelling for a short
 // while before it collapses. So this bot only takes that one trade, sized as
 // large as the per-order reserve cap sensibly allows, and leaves quickly:
 // a hard stop, a take-profit, a trailing stop once well in profit, and a
-// short time stop. It would rather sit in cash than take a mediocre setup.
+// short time stop. (Thresholds tightened after stress copies of the dev
+// window showed the first, looser version leaning on that window's coins.) It would rather sit in cash than take a mediocre setup.
 //
 // The guardrail needs round trips of at least 0.01 SOL on at least 20 coins,
 // and vertical ignitions alone may not reach 20 in six hours. A small filler
@@ -26,20 +27,20 @@ const SOL = Number(LAMPORTS_PER_SOL);
 
 // ---- main sleeve: vertical ignition ----
 const LOOKBACK = 100; // slots over which the ignition is measured
-const MIN_IGNITION = 0.65; // price change over LOOKBACK, fraction
+const MIN_IGNITION = 0.9; // price change over LOOKBACK, fraction
 const MIN_BUY_VOL = 0.5; // SOL of buys inside the lookback
-const MIN_BUY_SHARE = 0.55;
+const MIN_BUY_SHARE = 0.65;
 const MIN_REAL = 2; // SOL of real reserve: enough cap to size >= 0.01
 const MAX_REAL = 95;
-const MAX_AGE = 9000; // slots since creation
+const MAX_AGE = 2000; // slots since creation
 const MIN_TRADES = 8;
 const MIN_BUYERS = 4;
-const MAIN_SIZE = 0.35; // SOL, further capped by the reserve rule
-const MAIN_STOP = 0.3;
-const MAIN_TP = 0.7;
-const TRAIL_ARM = 0.45;
-const TRAIL = 0.22;
-const MAIN_TIME_STOP = 220; // slots
+const MAIN_SIZE = 0.3; // SOL, further capped by the reserve rule
+const MAIN_STOP = 0.22;
+const MAIN_TP = 0.55;
+const TRAIL_ARM = 0.35;
+const TRAIL = 0.18;
+const MAIN_TIME_STOP = 180; // slots
 
 // ---- filler sleeve: pace to the 20-coin bar ----
 const FILLER_TARGET = 24;
